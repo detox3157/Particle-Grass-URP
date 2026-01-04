@@ -1,0 +1,21 @@
+{
+    "name": "ParticleGrassURP.Editor.Tests",
+    "rootNamespace": "",
+    "references": [
+        "GUID:5f04d919988374aa985b55e7259f3ceb",
+        "GUID:2b914b44137e74ca2a3e1abc4746922c"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
