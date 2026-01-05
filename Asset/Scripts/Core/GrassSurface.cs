@@ -1,21 +1,23 @@
 using System;
 using detox3157.ParticleGrass.Chunks;
+using detox3157.ParticleGrass.Config;
+using detox3157.ParticleGrass.Updates;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace detox3157.ParticleGrass.Core
 {
 	[ExecuteInEditMode]
-	public abstract class GrassSurface : MonoBehaviour, IGrassSurface
+	public abstract class GrassSurface : MonoBehaviour, IGrassSurface, IUpdatable
 	{
 		public static event Action<GrassSurface> OnSurfaceEnabled;
 		
 		public static event Action<GrassSurface> OnSurfaceDisabled;
 		
-		private IGrassChunkDivider _grassChunkDivider;
 		private Transform _transform;
 		private GameObject _gameObject;
 
+		public IGrassChunkDivider GrassChunkDivider { get; private set; }
 		public abstract RTHandle Heightmap { get; }
 		public abstract Bounds Bounds { get; }
 
@@ -42,15 +44,25 @@ namespace detox3157.ParticleGrass.Core
 				return _gameObject; 
 			}
 		}
+		
+		public abstract void ManagedUpdate();
 
 		public virtual void Initialize(IGrassChunkDivider grassChunkDivider)
 		{
-			_grassChunkDivider = grassChunkDivider;
+			GrassChunkDivider = grassChunkDivider;
+			GrassChunkDivider.SetupWithBounds(Bounds);
+
+			GrassConfig.OnConfigChunkSettingsChanged += RecalculateChunks;
 		}
 
 		public virtual void Deinitialize()
 		{
-			
+			GrassConfig.OnConfigChunkSettingsChanged -= RecalculateChunks;
+		}
+
+		protected void RecalculateChunks()
+		{
+			GrassChunkDivider.SetupWithBounds(Bounds);
 		}
 		
 		private void OnEnable()

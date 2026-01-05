@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using detox3157.ParticleGrass.Chunks;
 using detox3157.ParticleGrass.Config;
 using detox3157.ParticleGrass.Logs;
+using detox3157.ParticleGrass.Updates;
 using UnityEngine;
 
 namespace detox3157.ParticleGrass.Core
@@ -9,16 +10,17 @@ namespace detox3157.ParticleGrass.Core
 	[ExecuteInEditMode]
 	public class GrassSimulation : MonoBehaviour
 	{
-		public List<IGrassSurface> Surfaces { get; private set; }
-		
+		private List<IGrassSurface> _surfaces;
 		private IGrassConfigProvider _grassConfigProvider;
 		private IGrassChunkDividerFactory _grassChunkDividerFactory;
+		private IUpdater _updater;
 
 		private void Awake()
 		{
 			UnityGrassLogger.Inject();
 			_grassConfigProvider = new GrassConfigProvider();
 			_grassChunkDividerFactory = new GrassGrassChunkDividerFactory();
+			_updater = new Updater();
 		}
 
 		private void Start()
@@ -35,7 +37,7 @@ namespace detox3157.ParticleGrass.Core
 
 		private void OnEnable()
 		{
-			Surfaces = new List<IGrassSurface>();
+			_surfaces = new List<IGrassSurface>();
 			GrassSurface.OnSurfaceEnabled += Register;
 			GrassSurface.OnSurfaceDisabled += Unregister;
 			
@@ -54,20 +56,28 @@ namespace detox3157.ParticleGrass.Core
 		{
 			var chunkDivider = _grassChunkDividerFactory.Create();
 			
-			Surfaces.Add(surface);
+			_surfaces.Add(surface);
 			surface.Initialize(chunkDivider);
+			_updater.Register(surface);
 		}
         
 		private void Unregister(GrassSurface surface)
 		{
-			Surfaces.Remove(surface);
+			_surfaces.Remove(surface);
 			surface.Deinitialize();
+			_updater.Unregister(surface);
+		}
+
+		private void Update()
+		{
+			_updater.ManagedUpdate();
 		}
 		
 #if UNITY_EDITOR
 		private void OnValidate()
 		{
 			Awake();
+			Start();
 		}
 		
 		private void RegisterExistingSurfaces()
@@ -76,7 +86,7 @@ namespace detox3157.ParticleGrass.Core
 
 			foreach (var surface in surfaces)
 			{
-				if (!Surfaces.Contains(surface))
+				if (!_surfaces.Contains(surface))
 				{
 					Register(surface);
 				}

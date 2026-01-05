@@ -33,10 +33,23 @@ namespace detox3157.ParticleGrass.Surface
             
 			base.Deinitialize();
 		}
-		
+
+		public override void ManagedUpdate()
+		{
+			if (!Transform.hasChanged)
+			{
+				return;
+			}
+			
+			Transform.hasChanged = false;
+			RecalculateBounds();
+			RecalculateChunks();
+		}
+
 		private void RecalculateBounds()
 		{
-			_bounds = new Bounds(Transform.position, _terrainData.size);
+			var centerOffset = new Vector3(0.5f * _terrainData.size.x, 0f, 0.5f * _terrainData.size.z);
+			_bounds = new Bounds(Transform.position + centerOffset, _terrainData.size);
 		}
 		
 		private void ReallocateHeightmap()

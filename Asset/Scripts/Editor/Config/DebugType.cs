@@ -1,9 +1,12 @@
+using System;
+using UnityEditor;
+
 namespace detox3157.ParticleGrass.Editor.Config
 {
+	[Flags]
 	public enum DebugType
 	{
-		Always,
-		Selected,
-		Never
+		Selected = GizmoType.Selected,
+		NonSelected = GizmoType.NonSelected,
 	}
 }

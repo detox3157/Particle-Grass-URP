@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e97d5f2f3e754d67acd7c0e56ceebe92, type: 3}
   m_Name: GrassEditorConfig
   m_EditorClassIdentifier: 
+  debugChunkBounds: 0

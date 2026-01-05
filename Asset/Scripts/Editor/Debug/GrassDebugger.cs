@@ -1,30 +1,35 @@
 using detox3157.ParticleGrass.Core;
-using detox3157.ParticleGrass.Editor.Core;
+using detox3157.ParticleGrass.Editor.Config;
+using UnityEditor;
+using UnityEngine;
 
 namespace detox3157.ParticleGrass.Editor.Debug
 {
 	public static class GrassDebugger
 	{
+		private const string GrassEditorConfigGuid = "d213d13e0515543edb9b50547354fcce";
+		
+		private static GrassEditorConfig _config;
+
 		public static void Initialize()
 		{
-			
+			_config = AssetDatabase.LoadAssetAtPath<GrassEditorConfig>(AssetDatabase.GUIDToAssetPath(GrassEditorConfigGuid));
 		}
 
-		public static void EditorUpdate()
+		[DrawGizmo(GizmoType.Active | GizmoType.Selected | GizmoType.NonSelected)]
+		private static void DrawMyComponentGizmo(GrassSurface target, GizmoType gizmoType)
 		{
-			if (GrassEditorLifecycle.GrassSimulation == null || GrassEditorLifecycle.GrassSimulation.Surfaces == null)
+			if (((DebugType)gizmoType & _config.DebugChunkBounds) == 0)
 			{
 				return;
 			}
-
-			foreach (var surface in GrassEditorLifecycle.GrassSimulation.Surfaces)
+			
+			Gizmos.color = Color.white;
+			
+			foreach (var chunk in target.GrassChunkDivider.GrassChunks)
 			{
-				DebugSurface(surface);
+				Gizmos.DrawWireCube(chunk.Center, chunk.Size);
 			}
-		}
-		
-		private static void DebugSurface(IGrassSurface surface) {
-			var selected = UnityEditor.Selection.activeObject == surface.GameObject;
 		}
 	}
 }

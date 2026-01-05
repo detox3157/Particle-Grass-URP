@@ -1,3 +1,4 @@
+using System;
 using detox3157.ParticleGrass.Config;
 using Unity.Mathematics;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace detox3157.ParticleGrass.Chunks
 		public GrassGrassChunkDivider(GrassConfig config)
 		{
 			_config = config;
+			GrassChunks = Array.Empty<GrassChunk>();
 		}
 		
 		public void SetupWithBounds(Bounds bounds)
@@ -27,16 +29,16 @@ namespace detox3157.ParticleGrass.Chunks
 
 			_chunkSize = new float3(
 				bounds.size.x / _chunksResolution.x,
-				bounds.size.y + _config.ChunkHeightThreshold,
+				_config.ChunkHeightThreshold,
 				bounds.size.z / _chunksResolution.y
 			);
             
 			GrassChunks = new GrassChunk[_chunksResolution.x * _chunksResolution.y];
 
-			FillChunks();
+			FillChunks(new float3(bounds.min.x, 0f, bounds.min.z));
 		}
 		
-		private void FillChunks()
+		private void FillChunks(float3 offset)
 		{
 			var chunksX = _chunksResolution.x;
 			var chunksZ = _chunksResolution.y;
@@ -46,10 +48,10 @@ namespace detox3157.ParticleGrass.Chunks
 				for (var z = 0; z < chunksZ; z++)
 				{
 					var center = new float3(
-						x * _chunkSize.x + _chunkSize.x * 0.5f,
+						(x + 0.5f) * _chunkSize.x,
 						0,
-						z * _chunkSize.z + _chunkSize.z * 0.5f
-					);
+						(z + 0.5f) * _chunkSize.z
+					) + offset;
                     
 					GrassChunks[x * chunksZ + z] = new GrassChunk(center, _chunkSize);
 				}

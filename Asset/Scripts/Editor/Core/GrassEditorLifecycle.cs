@@ -14,8 +14,6 @@ namespace detox3157.ParticleGrass.Editor.Core
 
 		static GrassEditorLifecycle()
 		{
-			EditorApplication.update += EditorUpdate;
-
 			EditorInitialize();
 		}
 
@@ -39,11 +37,6 @@ namespace detox3157.ParticleGrass.Editor.Core
 		private static void EditorInitialize()
 		{
 			GrassDebugger.Initialize();
-		}
-
-		private static void EditorUpdate()
-		{
-			GrassDebugger.EditorUpdate();
 		}
 		
 		private static GrassSimulation FindGrassSimulation()

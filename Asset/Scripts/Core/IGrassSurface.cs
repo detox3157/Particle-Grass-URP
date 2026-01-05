@@ -6,6 +6,8 @@ namespace detox3157.ParticleGrass.Core
 {
 	public interface IGrassSurface
 	{
+		IGrassChunkDivider GrassChunkDivider { get; }
+		
 		RTHandle Heightmap { get; }
 		
 		Bounds Bounds { get; }

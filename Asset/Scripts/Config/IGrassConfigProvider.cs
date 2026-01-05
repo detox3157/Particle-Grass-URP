@@ -7,7 +7,5 @@ namespace detox3157.ParticleGrass.Config
 		GrassConfig Config { get; }
 		
 		void Initialize();
-
-		void Dispose();
 	}
 }
