@@ -5,6 +5,7 @@ using UnityEngine.Rendering;
 
 namespace detox3157.ParticleGrass.Core
 {
+	[ExecuteInEditMode]
 	public abstract class GrassSurface : MonoBehaviour, IGrassSurface
 	{
 		public static event Action<GrassSurface> OnSurfaceEnabled;
@@ -13,6 +14,7 @@ namespace detox3157.ParticleGrass.Core
 		
 		private IGrassChunkDivider _grassChunkDivider;
 		private Transform _transform;
+		private GameObject _gameObject;
 
 		public abstract RTHandle Heightmap { get; }
 		public abstract Bounds Bounds { get; }
@@ -28,7 +30,19 @@ namespace detox3157.ParticleGrass.Core
 				return _transform; 
 			}
 		}
-		
+
+		public GameObject GameObject
+		{
+			get {
+				if (!_gameObject)
+				{
+					_gameObject = gameObject;
+				} 
+                
+				return _gameObject; 
+			}
+		}
+
 		public virtual void Initialize(IGrassChunkDivider grassChunkDivider)
 		{
 			_grassChunkDivider = grassChunkDivider;

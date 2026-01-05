@@ -1,37 +1,32 @@
 using System;
-using detox3157.ParticleGrass.Core;
+using detox3157.ParticleGrass.Editor.Core;
 using detox3157.ParticleGrass.Surface;
 using UnityEditor;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace detox3157.ParticleGrass.Editor.Utils
 {
 	public static class GrassSurfaceUtils
 	{
+		private const string DefaultTerrainName = "Terrain With Grass";
+		private const string DefaultTerrainDataName = "TerrainData";
+		private const string CreateTerrainActionName = "Create Terrain with Grass";
+		private const string CreateTerrainActionTitle = "Create a new TerrainData asset (required for TerrainGrass)";
+		private const string CreateTerrainDirectory = "Assets";
+		private const string CreateTerrainAssetExtension = "asset";
+
 		public static void CreateTerrainGrassCommand(MenuCommand menuCommand)
 		{
-			CreateGrassSimulationIfNeeded();
+			GrassEditorLifecycle.GetOrCreateGrassSimulation();
 			
-			var go = CreateTerrain("TerrainWithGrass");
+			var go = CreateTerrain(DefaultTerrainName);
 			go.AddComponent<TerrainGrass>();
 
 			GameObjectUtility.SetParentAndAlign(go, menuCommand.context as GameObject);
 
-			Undo.RegisterCreatedObjectUndo(go, "Create Terrain");
+			Undo.RegisterCreatedObjectUndo(go, CreateTerrainActionName);
 
 			Selection.activeObject = go;
-		}
-		
-		private static void CreateGrassSimulationIfNeeded()
-		{
-			if (Object.FindFirstObjectByType<GrassSimulation>() != null)
-			{
-				return;
-			}
-			
-			var go = new GameObject("GrassSimulation");
-			go.AddComponent<GrassSimulation>();
 		}
 
 		private static GameObject CreateTerrain(string name)
@@ -47,10 +42,10 @@ namespace detox3157.ParticleGrass.Editor.Utils
 		private static string GetSaveFilePathFromUser()
 		{
 			var filePath = EditorUtility.SaveFilePanel(
-				"Create a new TerrainData asset (required for TerrainGrass)",
-				"Assets",
-				"TerrainData",
-				"asset"
+				CreateTerrainActionTitle,
+				CreateTerrainDirectory,
+				DefaultTerrainDataName,
+				CreateTerrainAssetExtension
 			);
 
 			return string.IsNullOrEmpty(filePath) ? null : filePath;
@@ -58,7 +53,7 @@ namespace detox3157.ParticleGrass.Editor.Utils
 
 		private static void SaveTerrainData(TerrainData terrainData, string filePath)
 		{
-			var assetPath = filePath[filePath.IndexOf("Assets", StringComparison.Ordinal)..];
+			var assetPath = filePath[filePath.IndexOf(CreateTerrainDirectory, StringComparison.Ordinal)..];
 			
 			AssetDatabase.CreateAsset(terrainData, assetPath);
 			AssetDatabase.SaveAssets();

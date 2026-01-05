@@ -1,6 +1,8 @@
+using System;
+
 namespace detox3157.ParticleGrass.Config
 {
-	public interface IGrassConfigProvider
+	public interface IGrassConfigProvider : IDisposable
 	{
 		GrassConfig Config { get; }
 		

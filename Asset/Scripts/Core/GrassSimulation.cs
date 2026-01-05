@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace detox3157.ParticleGrass.Core
 {
+	[ExecuteInEditMode]
 	public class GrassSimulation : MonoBehaviour
 	{
 		public List<IGrassSurface> Surfaces { get; private set; }
@@ -37,6 +38,10 @@ namespace detox3157.ParticleGrass.Core
 			Surfaces = new List<IGrassSurface>();
 			GrassSurface.OnSurfaceEnabled += Register;
 			GrassSurface.OnSurfaceDisabled += Unregister;
+			
+#if UNITY_EDITOR
+			RegisterExistingSurfaces();
+#endif
 		}
 
 		private void OnDisable()
@@ -58,5 +63,25 @@ namespace detox3157.ParticleGrass.Core
 			Surfaces.Remove(surface);
 			surface.Deinitialize();
 		}
+		
+#if UNITY_EDITOR
+		private void OnValidate()
+		{
+			Awake();
+		}
+		
+		private void RegisterExistingSurfaces()
+		{
+			var surfaces = FindObjectsByType<GrassSurface>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+			foreach (var surface in surfaces)
+			{
+				if (!Surfaces.Contains(surface))
+				{
+					Register(surface);
+				}
+			}
+		}
+#endif
 	}
 }

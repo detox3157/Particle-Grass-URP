@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 81ece1ffd0d84bb8a33b4400c13dbd71
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - xml: {fileID: 9197481963319205126, guid: d81c5d9e94424beeb04401638a87ab64, type: 3}
+  - grassEditorConfig: {fileID: 11400000, guid: d213d13e0515543edb9b50547354fcce, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

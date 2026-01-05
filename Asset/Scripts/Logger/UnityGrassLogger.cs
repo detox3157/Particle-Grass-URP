@@ -43,13 +43,13 @@ namespace detox3157.ParticleGrass.Logs
             Debug.Log($"[{AssetNamePrefix}{DebugTopicSuffix}{debugGrassLogTopic}] {GetTimeStamp()}{callerStamp} {message}");
         }
 
-        private string GetTimeStamp()
+        private static string GetTimeStamp()
         {
             var timeStamp = DateTime.Now.ToString(TimeStampFormat);
             return string.Format(StampFormat, timeStamp);
         }
 
-        private string GetCallerName(string callerFilePath)
+        private static string GetCallerName(string callerFilePath)
         {
             return Path.GetFileNameWithoutExtension(callerFilePath);
         }

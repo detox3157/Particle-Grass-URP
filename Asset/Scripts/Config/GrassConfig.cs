@@ -4,35 +4,28 @@ namespace detox3157.ParticleGrass.Config
 {
 	public class GrassConfig : ScriptableObject
 	{
+		private const string ChunkSizeTooltip = "When surface is subdivided into chunks, this value will be the maximum horizontal size of chunk.";
 		private const float MinChunkSize = 10f;
-		private const float MaxChunkSize = 1000f;
-		private const float MinChunkHeightThreshold = 0f;
-		private const float MaxChunkHeightThreshold = 10f;
 		
-		[SerializeField] private float chunkSize = 50f;
-		[SerializeField] private float chunkHeightThreshold = 5f;
+		private const string ChunkHeightThresholdTooltip = "When surface is subdivided into chunks, this value will be the minimum height of chunk.";
+		private const float MinChunkHeightThreshold = 0f;
+		
+		[SerializeField, Min(MinChunkSize), Tooltip(ChunkSizeTooltip)] private float chunkSize = 50f;
+		[SerializeField, Min(MinChunkHeightThreshold), Tooltip(ChunkHeightThresholdTooltip)] private float chunkHeightThreshold = 5f;
 		[SerializeField] private bool logging = true;
 
 		public float ChunkSize
 		{
 			get => chunkSize;
-			set => chunkSize = Mathf.Clamp(value, MinChunkSize, MaxChunkSize);
+			set => chunkSize = Mathf.Max(value, MinChunkSize);
 		}
 		
 		public float ChunkHeightThreshold
 		{
 			get => chunkHeightThreshold;
-			set => chunkHeightThreshold = Mathf.Clamp(value, MinChunkHeightThreshold, MaxChunkHeightThreshold);
+			set => chunkHeightThreshold = Mathf.Max(value, MinChunkHeightThreshold);
 		}
 		
 		public bool Logging => logging;
-
-#if UNITY_EDITOR
-		private void OnValidate()
-		{
-			chunkSize = Mathf.Clamp(chunkSize, MinChunkSize, MaxChunkSize);
-			chunkHeightThreshold = Mathf.Clamp(chunkSize, MinChunkHeightThreshold, MaxChunkHeightThreshold);
-		}
-#endif
 	}
 }

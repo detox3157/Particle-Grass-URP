@@ -11,6 +11,8 @@ namespace detox3157.ParticleGrass.Core
 		Bounds Bounds { get; }
 		
 		Transform Transform { get; }
+		
+		GameObject GameObject { get; }
 
 		void Initialize(IGrassChunkDivider grassChunkDivider);
 
