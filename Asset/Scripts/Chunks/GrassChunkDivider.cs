@@ -53,6 +53,8 @@ namespace detox3157.ParticleGrass.Chunks
 			var chunkPosition = GetChunkPosition(cameraPosition, _boundsOffset, _chunkSize);
 			var frustumPlanes = GeometryUtility.CalculateFrustumPlanes(camera);
 			var chunks = GetChunksInChunkRange(chunkPosition, GetChunkRange(_config.RenderDistance, _chunkSize));
+			
+			DistanceCullChunks(ref chunks, cameraPosition, _config.RenderDistance);
 
 			foreach (var distance in subdivisionDistances)
 			{
@@ -115,7 +117,7 @@ namespace detox3157.ParticleGrass.Chunks
 			{
 				var chunk = chunks[chunkId];
 
-				if (distance(point, chunk.Center) > subdivisionDistance)
+				if (DistanceToChunk(point, chunk) > subdivisionDistance)
 				{
 					continue;
 				}
@@ -133,7 +135,7 @@ namespace detox3157.ParticleGrass.Chunks
 		private static float[] GetSortedSubdivisionDistances(GrassConfig config)
 		{
 			var subdivisionDistances = config.SubdivisionDistances;
-			Array.Sort(subdivisionDistances, (a, b) => a > b? 1 : -1);
+			Array.Sort(subdivisionDistances, (a, b) => a < b? 1 : -1);
 			return subdivisionDistances;
 		}
 
@@ -150,6 +152,17 @@ namespace detox3157.ParticleGrass.Chunks
 		private static void FrustumCullChunks(ref List<GrassChunk> chunks, Plane[] frustumPlanes)
 		{
 			chunks = chunks.Where(chunk => GeometryUtility.TestPlanesAABB(frustumPlanes, new Bounds(chunk.Center, chunk.Size))).ToList();
+		}
+
+		private static void DistanceCullChunks(ref List<GrassChunk> chunks, float3 position, float renderDistance)
+		{
+			chunks = chunks.Where(chunk => DistanceToChunk(position, chunk) < renderDistance).ToList();
+		}
+
+		private static float DistanceToChunk(float3 position, GrassChunk chunk)
+		{
+			var closestPoint = (float3) new Bounds(chunk.Center, chunk.Size).ClosestPoint(position);
+			return distance(closestPoint.xz, position.xz);
 		}
 	}
 }
