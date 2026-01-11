@@ -2,7 +2,7 @@ using detox3157.ParticleGrass.Config;
 
 namespace detox3157.ParticleGrass.Chunks
 {
-	public class GrassGrassChunkDividerFactory : IGrassChunkDividerFactory
+	public class GrassChunkDividerFactory : IGrassChunkDividerFactory
 	{
 		private GrassConfig _config;
 		
@@ -13,7 +13,7 @@ namespace detox3157.ParticleGrass.Chunks
 		
 		public IGrassChunkDivider Create()
 		{
-			return new GrassGrassChunkDivider(_config);
+			return new GrassChunkDivider(_config);
 		}
 	}
 }

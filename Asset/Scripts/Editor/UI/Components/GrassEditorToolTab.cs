@@ -12,9 +12,9 @@ namespace detox3157.ParticleGrass.Editor.UI.Components
 		
 		private bool _active;
 
-		public GrassEditorToolTab(IScriptableObjectInspector inspector, SerializedObject serializedObject, Action<GrassEditorToolTab> onActivatedAction)
+		public GrassEditorToolTab(string name, IScriptableObjectInspector inspector, SerializedObject serializedObject, Action<GrassEditorToolTab> onActivatedAction)
 		{
-			Button = new GrassEditorToolTabButton(serializedObject.targetObject.name, () => onActivatedAction.Invoke(this));
+			Button = new GrassEditorToolTabButton(name, () => onActivatedAction.Invoke(this));
 			
 			Content = inspector.Visualize(serializedObject, () => serializedObject.ApplyModifiedProperties());
 			Content.Bind(serializedObject);

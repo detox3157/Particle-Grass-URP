@@ -19,7 +19,7 @@ namespace detox3157.ParticleGrass.Core
 		{
 			UnityGrassLogger.Inject();
 			_grassConfigProvider = new GrassConfigProvider();
-			_grassChunkDividerFactory = new GrassGrassChunkDividerFactory();
+			_grassChunkDividerFactory = new GrassChunkDividerFactory();
 			_updater = new Updater();
 		}
 

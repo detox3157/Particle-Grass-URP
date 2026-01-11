@@ -7,5 +7,7 @@ namespace detox3157.ParticleGrass.Chunks
 		GrassChunk[] GrassChunks { get; }
 		
 		void SetupWithBounds(Bounds bounds);
+
+		GrassChunk[] GetRenderChunks(Camera camera);
 	}
 }

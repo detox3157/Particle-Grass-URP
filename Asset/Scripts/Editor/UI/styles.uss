@@ -17,6 +17,14 @@
     margin-left: 5px;
 }
 
+.property-field VisualElement #unity-color-container {
+    margin-left: 0;
+}
+
+.property-field VisualElement #unity-eyedropper {
+    margin-left: 0;
+}
+
 .value-label {
     margin: 0;
     margin-top: 2px;

@@ -11,7 +11,6 @@ namespace detox3157.ParticleGrass.Core
 	public abstract class GrassSurface : MonoBehaviour, IGrassSurface, IUpdatable
 	{
 		public static event Action<GrassSurface> OnSurfaceEnabled;
-		
 		public static event Action<GrassSurface> OnSurfaceDisabled;
 		
 		private Transform _transform;

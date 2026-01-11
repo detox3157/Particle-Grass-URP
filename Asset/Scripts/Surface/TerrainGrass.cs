@@ -20,6 +20,7 @@ namespace detox3157.ParticleGrass.Surface
 		public override void Initialize(IGrassChunkDivider grassChunkDivider)
 		{
 			_terrainData = terrain.terrainData;
+			TerrainCallbacks.heightmapChanged += OnHeightmapChanged;
             
 			RecalculateBounds();
 			ReallocateHeightmap();
@@ -29,6 +30,7 @@ namespace detox3157.ParticleGrass.Surface
 		
 		public override void Deinitialize()
 		{
+			TerrainCallbacks.heightmapChanged -= OnHeightmapChanged;
 			_heightmap?.Release();
             
 			base.Deinitialize();
@@ -48,14 +50,24 @@ namespace detox3157.ParticleGrass.Surface
 
 		private void RecalculateBounds()
 		{
-			var centerOffset = new Vector3(0.5f * _terrainData.size.x, 0f, 0.5f * _terrainData.size.z);
-			_bounds = new Bounds(Transform.position + centerOffset, _terrainData.size);
+			_bounds = new Bounds(Transform.position + _terrainData.bounds.size * 0.5f, _terrainData.bounds.size);
 		}
 		
 		private void ReallocateHeightmap()
 		{
 			_heightmap?.Release();
 			_heightmap = RTHandles.Alloc(_terrainData.heightmapTexture);
+		}
+		
+		private void OnHeightmapChanged(Terrain changedTerrain, RectInt region, bool sync)
+		{
+			if (terrain != changedTerrain)
+			{
+				return;
+			}
+			
+			RecalculateBounds();
+			RecalculateChunks();
 		}
 		
 #if UNITY_EDITOR

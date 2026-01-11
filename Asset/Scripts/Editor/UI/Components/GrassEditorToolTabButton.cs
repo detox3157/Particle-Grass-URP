@@ -1,6 +1,5 @@
 using System;
 using UnityEditor.UIElements;
-using UnityEngine.UIElements;
 
 namespace detox3157.ParticleGrass.Editor.UI.Components
 {

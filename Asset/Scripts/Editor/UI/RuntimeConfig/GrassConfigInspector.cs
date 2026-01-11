@@ -9,23 +9,21 @@ namespace detox3157.ParticleGrass.Editor.UI.RuntimeConfig
 	{
 		private const string ChunkSizeBinding = "chunkSize";
 		private const string ChunkHeightThresholdBinding = "chunkHeightThreshold";
+		private const string SubdivisionDistancesBinding = "subdivisionDistances";
 		private const string LoggingBinding = "logging";
+		
+		private static readonly float[] ChunkSizeDefaultValues = {25f, 50f, 75f, 100f};
+		private static readonly float[] ChunkHeightThresholdDefaultValues = {0f, 1f, 3f, 5f};
 		
 		public override VisualElement Visualize(SerializedObject serializedObject, Action applyAction)
 		{
 			var root = new VisualElement();
 			
-			var chunkSizeInspector = new PropertyFieldInspector(serializedObject.FindProperty(ChunkSizeBinding));
-			chunkSizeInspector.AddDefaultValues(new [] {25f, 50f, 75f, 100f}, applyAction);
+			AddPropertyFieldInspector(serializedObject, root, ChunkSizeBinding, ChunkSizeDefaultValues, applyAction);
+			AddPropertyFieldInspector(serializedObject, root, ChunkHeightThresholdBinding, ChunkHeightThresholdDefaultValues, applyAction);
+			AddPropertyFieldInspector(serializedObject, root, SubdivisionDistancesBinding);
+			AddPropertyFieldInspector(serializedObject, root, LoggingBinding);
 			
-			var chunkHeightThresholdInspector = new PropertyFieldInspector(serializedObject.FindProperty(ChunkHeightThresholdBinding));
-			chunkHeightThresholdInspector.AddDefaultValues(new [] {0f, 1f, 3f, 5f}, applyAction);
-			
-			var loggingInspector = new PropertyFieldInspector(serializedObject.FindProperty(LoggingBinding));
-			
-			root.Add(chunkSizeInspector);
-			root.Add(chunkHeightThresholdInspector);
-			root.Add(loggingInspector);
 			root.name = $"{serializedObject.targetObject.name}-Inspector";
 			return root;
 		}

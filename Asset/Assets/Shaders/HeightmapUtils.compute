@@ -1,0 +1,8 @@
+RWTexture2D<float4> Result;
+
+#pragma kernel CalculateMinMaxPerChunk
+[numthreads(8,8,1)]
+void CalculateMinMaxPerChunk (uint3 id : SV_DispatchThreadID)
+{
+    
+}
