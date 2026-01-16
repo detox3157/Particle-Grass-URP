@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using detox3157.ParticleGrass.Compute;
 using detox3157.ParticleGrass.Config;
+using detox3157.ParticleGrass.Core;
 using Unity.Mathematics;
 using UnityEngine;
-
 using static Unity.Mathematics.math;
 
 namespace detox3157.ParticleGrass.Chunks
@@ -16,6 +17,8 @@ namespace detox3157.ParticleGrass.Chunks
 		private int2 _chunksResolution;
 		private float3 _chunkSize;
 		private float3 _boundsOffset;
+		private Heightmap _heightmap;
+		private float2[] _chunksMinMax;
 		
 		public GrassChunk[] GrassChunks { get; private set; }
 
@@ -25,8 +28,9 @@ namespace detox3157.ParticleGrass.Chunks
 			GrassChunks = Array.Empty<GrassChunk>();
 		}
 		
-		public void SetupWithBounds(Bounds bounds)
+		public void Setup(Bounds bounds, Heightmap heightmap)
 		{
+			_heightmap = heightmap;
 			_boundsOffset = bounds.min;
 			
 			_chunksResolution = int2(
@@ -42,6 +46,7 @@ namespace detox3157.ParticleGrass.Chunks
             
 			GrassChunks = new GrassChunk[_chunksResolution.x * _chunksResolution.y];
 
+			GetChunkMinMaxHeights();
 			FillChunks();
 		}
 
@@ -66,6 +71,15 @@ namespace detox3157.ParticleGrass.Chunks
 			return chunks.ToArray();
 		}
 
+		private void GetChunkMinMaxHeights()
+		{
+			var chunkResolution = (float2) _heightmap.Resolution / _chunksResolution;
+
+			var heightmapUtils = ComputeShaders.Instance;
+			var minMaxPerChunkKernelData = new MinMaxPerChunkKernelData(_heightmap.Texture, _heightmap.Resolution, chunkResolution, _chunksResolution);
+			_chunksMinMax = heightmapUtils.CalculateMinMaxPerChunk(minMaxPerChunkKernelData);
+		}
+
 		private void FillChunks()
 		{
 			var chunksX = _chunksResolution.x;
@@ -75,13 +89,16 @@ namespace detox3157.ParticleGrass.Chunks
 			{
 				for (var z = 0; z < chunksZ; z++)
 				{
+					var minMax = _chunksMinMax[x * chunksZ + z];
+					var size = new float3(_chunkSize.x, (minMax.y - minMax.x) * _heightmap.MaxHeight + _config.ChunkHeightThreshold, _chunkSize.z);
+					
 					var center = new float3(
 						(x + 0.5f) * _chunkSize.x,
-						_chunkSize.y * 0.5f,
+						minMax.x * _heightmap.MaxHeight + size.y * 0.5f,
 						(z + 0.5f) * _chunkSize.z
 					) + _boundsOffset;
                     
-					GrassChunks[x * chunksZ + z] = new GrassChunk(center, _chunkSize);
+					GrassChunks[x * chunksZ + z] = new GrassChunk(center, size);
 				}
 			}
 		}

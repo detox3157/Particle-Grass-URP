@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using detox3157.ParticleGrass.Chunks;
+using detox3157.ParticleGrass.Compute;
 using detox3157.ParticleGrass.Config;
 using detox3157.ParticleGrass.Logs;
 using detox3157.ParticleGrass.Updates;
@@ -14,7 +15,7 @@ namespace detox3157.ParticleGrass.Core
 		private IGrassConfigProvider _grassConfigProvider;
 		private IGrassChunkDividerFactory _grassChunkDividerFactory;
 		private IUpdater _updater;
-
+		
 		private void Awake()
 		{
 			UnityGrassLogger.Inject();
@@ -28,6 +29,7 @@ namespace detox3157.ParticleGrass.Core
 			_grassConfigProvider.Initialize();
 			GrassLogs.Initialize(_grassConfigProvider.Config);
 			_grassChunkDividerFactory.Initialize(_grassConfigProvider.Config);
+			ComputeShaders.Initialize(_grassConfigProvider.Config);
 		}
 
 		private void OnDestroy()

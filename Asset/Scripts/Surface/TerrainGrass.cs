@@ -1,7 +1,6 @@
 using detox3157.ParticleGrass.Chunks;
 using detox3157.ParticleGrass.Core;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace detox3157.ParticleGrass.Surface
 {
@@ -11,10 +10,10 @@ namespace detox3157.ParticleGrass.Surface
 		[SerializeField] private Terrain terrain;
 		
 		private Bounds _bounds;
-		private RTHandle _heightmap;
+		private Heightmap _heightmap;
 		private TerrainData _terrainData;
 
-		public override RTHandle Heightmap => _heightmap;
+		public override Heightmap Heightmap => _heightmap;
 		public override Bounds Bounds => _bounds;
 		
 		public override void Initialize(IGrassChunkDivider grassChunkDivider)
@@ -31,7 +30,7 @@ namespace detox3157.ParticleGrass.Surface
 		public override void Deinitialize()
 		{
 			TerrainCallbacks.heightmapChanged -= OnHeightmapChanged;
-			_heightmap?.Release();
+			_heightmap.Dispose();
             
 			base.Deinitialize();
 		}
@@ -55,8 +54,8 @@ namespace detox3157.ParticleGrass.Surface
 		
 		private void ReallocateHeightmap()
 		{
-			_heightmap?.Release();
-			_heightmap = RTHandles.Alloc(_terrainData.heightmapTexture);
+			_heightmap.Dispose();
+			_heightmap = new Heightmap(_terrainData);
 		}
 		
 		private void OnHeightmapChanged(Terrain changedTerrain, RectInt region, bool sync)

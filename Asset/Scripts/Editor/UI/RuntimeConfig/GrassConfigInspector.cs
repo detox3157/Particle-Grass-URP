@@ -23,6 +23,8 @@ namespace detox3157.ParticleGrass.Editor.UI.RuntimeConfig
 			AddPropertyFieldInspector(serializedObject, root, ChunkHeightThresholdBinding, ChunkHeightThresholdDefaultValues, applyAction);
 			AddPropertyFieldInspector(serializedObject, root, SubdivisionDistancesBinding);
 			AddPropertyFieldInspector(serializedObject, root, LoggingBinding);
+			AddPropertyFieldInspector(serializedObject, root, "heightmapUtilsCompute");
+			
 			
 			root.name = $"{serializedObject.targetObject.name}-Inspector";
 			return root;

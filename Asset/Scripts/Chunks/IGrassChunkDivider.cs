@@ -1,4 +1,6 @@
+using detox3157.ParticleGrass.Core;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace detox3157.ParticleGrass.Chunks
 {
@@ -6,7 +8,7 @@ namespace detox3157.ParticleGrass.Chunks
 	{
 		GrassChunk[] GrassChunks { get; }
 		
-		void SetupWithBounds(Bounds bounds);
+		void Setup(Bounds bounds, Heightmap heightmap);
 
 		GrassChunk[] GetRenderChunks(Camera camera);
 	}

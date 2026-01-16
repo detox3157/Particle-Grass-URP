@@ -1,8 +1,40 @@
-RWTexture2D<float4> Result;
+Texture2D _Heightmap;
+float2 _ChunkResolution;
+int2 _ChunksResolution;
+int2 _HeightmapResolution;
+
+RWStructuredBuffer<float2> _Result;
 
 #pragma kernel CalculateMinMaxPerChunk
 [numthreads(8,8,1)]
-void CalculateMinMaxPerChunk (uint3 id : SV_DispatchThreadID)
+void CalculateMinMaxPerChunk (in uint2 id : SV_DispatchThreadID)
 {
+    if (any(id.xy >= (uint2)_ChunksResolution))
+    {
+        return;
+    }
     
+    int2 chunk_coord = id.xy;
+    int2 start = chunk_coord * (int2)_ChunkResolution;
+
+    float min_h =  999999.0;
+    float max_h = -999999.0;
+
+    int2 end = min(start + (int2)_ChunkResolution, _HeightmapResolution);
+
+    [loop]
+    for (int y = start.y; y < end.y; y++)
+    {
+        [loop]
+        for (int x = start.x; x < end.x; x++)
+        {
+            float h = _Heightmap[int2(x, y)].r; 
+            min_h = min(min_h, h);
+            max_h = max(max_h, h);
+        }
+    }
+
+    uint index = chunk_coord.x * (uint)_ChunksResolution.y + chunk_coord.y;
+
+    _Result[index] = float2(min_h, max_h);
 }
